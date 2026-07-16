@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Saim Safdar – Shopify Developer & Front-End Specialist</title>
+
+<!-- SEO META TAGS -->
+<meta name="description" content="Saim Safdar is a Shopify Developer & Front-End Specialist offering theme customization, custom Liquid sections, app integration, and bug fixing services.">
+<meta name="keywords" content="Saim Safdar, Shopify Developer, Shopify Expert, Liquid Developer, Front-End Developer, Shopify Theme Customization, Web Developer Pakistan">
+<meta name="author" content="Saim Safdar">
+<meta name="robots" content="index, follow">
+
+<!-- OPEN GRAPH / SOCIAL SHARE -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Saim Safdar – Shopify Developer & Front-End Specialist">
+<meta property="og:description" content="Shopify Developer offering theme customization, custom sections, app integration & bug fixing.">
+<meta property="og:image" content="saim-safdar-photo.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Saim Safdar – Shopify Developer">
+<meta name="twitter:description" content="Shopify Developer & Front-End Specialist portfolio.">
+<meta name="twitter:image" content="saim-safdar-photo.jpeg">
+
+<!-- FAVICON -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0a0f'/%3E%3Ctext x='50' y='68' font-size='48' font-family='sans-serif' font-weight='800' fill='%2300e5a0' text-anchor='middle'%3ENP%3C/text%3E%3C/svg%3E">
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #1e1e2e;
+    --accent: #00e5a0;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --heading: 'Syne', sans-serif;
+    --body: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── PRELOADER ─── */
+  #preloader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity .5s ease, visibility .5s ease;
+  }
+  #preloader.hide { opacity: 0; visibility: hidden; }
+  .loader-ring {
+    width: 54px; height: 54px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: .5;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .nav-logo span { color: var(--text); font-weight: 500; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .85rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .nav-cta {
+    background: var(--accent);
+    color: #000;
+    font-family: var(--heading);
+    font-weight: 700;
+    font-size: .85rem;
+    padding: .55rem 1.4rem;
+    border-radius: 6px;
+    text-decoration: none;
+    letter-spacing: .04em;
+    transition: opacity .2s, transform .2s;
+  }
+  .nav-cta:hover { opacity: .85; transform: translateY(-1px); }
+  .nav-toggle {
+    display: none;
+    flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer;
+    z-index: 101;
+  }
+  .nav-toggle span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: .3s; }
+  .nav-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.active span:nth-child(2) { opacity: 0; }
+  .nav-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 7rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,160,.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,.1) 0%, transparent 70%);
+    bottom: 0; left: 200px;
+    pointer-events: none;
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 4rem;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(0,229,160,.08);
+    border: 1px solid rgba(0,229,160,.25);
+    color: var(--accent);
+    font-size: .78rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .35rem .9rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge span { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+  .hero-title {
+    font-family: var(--heading);
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -.03em;
+    margin-bottom: 1.2rem;
+  }
+  .hero-title span { color: var(--accent); }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.2rem;
+    line-height: 1.75;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-family: var(--heading);
+    font-weight: 700;
+    padding: .75rem 1.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: .92rem;
+    transition: opacity .2s, transform .2s;
+  }
+  .btn-primary:hover { opacity: .85; transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: .75rem 1.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: .92rem;
+    transition: border-color .2s, background .2s, transform .2s;
+    display: inline-flex; align-items: center; gap: .5rem;
+  }
+  .btn-outline:hover { border-color: var(--accent); background: rgba(0,229,160,.05); transform: translateY(-2px); }
+
+  .social-icons { display: flex; gap: .9rem; margin-bottom: 2.2rem; }
+  .social-icons a {
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all .25s;
+  }
+  .social-icons a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 1rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--heading);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label { font-size: .8rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: .25rem; }
+
+  .hero-img-wrap {
+    position: relative;
+    width: 280px; height: 340px;
+    flex-shrink: 0;
+  }
+  .hero-img-box {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%);
+    border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--heading);
+    font-size: 5rem;
+    font-weight: 800;
+    color: rgba(255,255,255,.15);
+    position: relative;
+    overflow: hidden;
+    animation: floatImg 4s ease-in-out infinite;
+  }
+  @keyframes floatImg { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-10px);} }
+  .hero-img-box::after {
+    content: 'NP';
+    position: absolute;
+    font-size: 8rem;
+    font-family: var(--heading);
+    font-weight: 800;
+    color: rgba(255,255,255,.08);
+    bottom: -1rem; right: -1rem;
+  }
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-tag {
+    position: absolute;
+    bottom: -2.8rem; left: 0;
+    z-index: 2;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: .6rem 1rem;
+    border-radius: 10px;
+    font-size: .78rem;
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 6rem 4rem; position: relative; }
+  .section-label {
+    font-size: .75rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .8rem;
+    font-weight: 600;
+  }
+  .section-title {
+    font-family: var(--heading);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    margin-bottom: 1rem;
+  }
+  .section-desc { color: var(--muted); max-width: 520px; }
+  .inner { max-width: 1200px; margin: 0 auto; }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--surface); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center; margin-top: 3rem;
+  }
+  .about-text p { color: var(--muted); margin-bottom: 1.2rem; line-height: 1.8; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+  .tag {
+    background: rgba(0,229,160,.07);
+    border: 1px solid rgba(0,229,160,.2);
+    color: var(--accent);
+    font-size: .78rem;
+    padding: .3rem .8rem;
+    border-radius: 100px;
+    font-weight: 500;
+    letter-spacing: .02em;
+  }
+  .skills-bars { display: flex; flex-direction: column; gap: 1.4rem; }
+  .skill-meta { display: flex; justify-content: space-between; margin-bottom: .5rem; font-size: .85rem; }
+  .skill-meta span:first-child { color: var(--text); font-weight: 500; }
+  .skill-meta span:last-child { color: var(--accent); font-weight: 700; }
+  .bar-track {
+    height: 6px; background: var(--border);
+    border-radius: 100px; overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 100px;
+    animation: fillBar 1.5s ease forwards;
+    transform-origin: left;
+  }
+  @keyframes fillBar { from { width: 0 } }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem; margin-top: 3rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover { transform: translateY(-6px); border-color: rgba(0,229,160,.35); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  .project-thumb {
+    height: 150px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.6rem;
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+  }
+  .project-thumb svg { width: 100%; height: 100%; display: block; }
+  .mock-chrome { fill: rgba(255,255,255,.08); }
+  .mock-dot { fill: rgba(255,255,255,.25); }
+  .mock-line { fill: rgba(255,255,255,.35); }
+  .mock-line-soft { fill: rgba(255,255,255,.18); }
+  .mock-block { fill: rgba(255,255,255,.14); }
+  .mock-icon { fill: rgba(255,255,255,.85); }
+  .project-thumb.t1 { background: linear-gradient(135deg, #7c3aed33, #00e5a033); }
+  .project-thumb.t2 { background: linear-gradient(135deg, #f59e0b33, #7c3aed33); }
+  .project-thumb.t3 { background: linear-gradient(135deg, #00e5a033, #f59e0b33); }
+  .project-thumb.t4 { background: linear-gradient(135deg, #7c3aed33, #f59e0b33); }
+  .project-thumb.t5 { background: linear-gradient(135deg, #00e5a033, #7c3aed33); }
+  .project-thumb.t6 { background: linear-gradient(135deg, #f59e0b33, #00e5a033); }
+  .project-body { padding: 1.5rem; display: flex; flex-direction: column; gap: .7rem; flex: 1; }
+  .project-title { font-family: var(--heading); font-weight: 700; font-size: 1.05rem; }
+  .project-desc { color: var(--muted); font-size: .87rem; line-height: 1.7; flex: 1; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .project-tags span {
+    font-size: .72rem; color: var(--accent);
+    background: rgba(0,229,160,.07); border: 1px solid rgba(0,229,160,.18);
+    padding: .2rem .6rem; border-radius: 100px;
+  }
+  .project-link {
+    color: var(--text); font-size: .85rem; font-weight: 600;
+    text-decoration: none; display: inline-flex; align-items: center; gap: .4rem;
+    margin-top: .3rem; transition: color .2s, gap .2s;
+  }
+  .project-link:hover { color: var(--accent); gap: .6rem; }
+
+  /* ─── SERVICES ─── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color .25s, transform .25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    opacity: 0; transition: opacity .25s;
+  }
+  .service-card:hover { border-color: rgba(0,229,160,.3); transform: translateY(-4px); }
+  .service-card:hover::before { opacity: 1; }
+  .svc-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .svc-title {
+    font-family: var(--heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: .6rem;
+    color: var(--text);
+  }
+  .svc-desc { font-size: .87rem; color: var(--muted); line-height: 1.75; }
+
+  /* ─── SKILLS HIGHLIGHT ─── */
+  #skills { background: var(--surface); }
+  .skills-pills {
+    display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem;
+  }
+  .skill-pill {
+    display: flex; align-items: center; gap: .6rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: .8rem 1.3rem;
+    font-size: .88rem;
+    font-weight: 500;
+    transition: border-color .2s, transform .2s;
+  }
+  .skill-pill:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .skill-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .skill-pill.purple .dot { background: var(--accent2); }
+  .skill-pill.amber .dot { background: var(--accent3); }
+
+  /* ─── TESTIMONIALS ─── */
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem; margin-top: 3rem;
+  }
+  .testi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    transition: transform .3s, border-color .3s;
+  }
+  .testi-card:hover { transform: translateY(-4px); border-color: rgba(0,229,160,.3); }
+  .testi-stars { color: var(--accent3); font-size: .9rem; margin-bottom: .8rem; letter-spacing: .15em; }
+  .testi-text { color: var(--muted); font-size: .9rem; line-height: 1.75; margin-bottom: 1.3rem; }
+  .testi-person { display: flex; align-items: center; gap: .8rem; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--heading); font-weight: 700; color: #fff;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    flex-shrink: 0;
+  }
+  .testi-name { font-weight: 700; font-size: .88rem; }
+  .testi-role { font-size: .76rem; color: var(--muted); }
+
+  /* ─── JOURNEY ─── */
+  .timeline { position: relative; margin-top: 3rem; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .tl-item { position: relative; padding-left: 2.5rem; margin-bottom: 2.8rem; }
+  .tl-dot {
+    position: absolute; left: -2.4rem; top: .4rem;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .tl-year { font-size: .75rem; color: var(--accent); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .35rem; }
+  .tl-title { font-family: var(--heading); font-size: 1.1rem; font-weight: 700; margin-bottom: .4rem; }
+  .tl-desc { color: var(--muted); font-size: .9rem; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--surface); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 4rem; margin-top: 3rem; align-items: start;
+  }
+  .contact-info p { color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: rgba(0,229,160,.08);
+    border: 1px solid rgba(0,229,160,.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-detail { font-size: .88rem; color: var(--muted); }
+  .contact-detail strong { display: block; color: var(--text); font-size: .95rem; margin-bottom: .1rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; }
+  .form-group label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .5rem; }
+  .form-group input,
+  .form-group textarea {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: .85rem 1rem;
+    color: var(--text);
+    font-family: var(--body);
+    font-size: .93rem;
+    outline: none;
+    transition: border-color .2s;
+    resize: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { min-height: 130px; }
+  .form-error { font-size: .75rem; color: #f87171; margin-top: .3rem; display: none; }
+  .form-group.invalid input,
+  .form-group.invalid textarea { border-color: #f87171; }
+  .form-group.invalid .form-error { display: block; }
+  .honeypot { position: absolute; left: -9999px; opacity: 0; height: 0; }
+  .btn-send {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff;
+    font-family: var(--heading);
+    font-weight: 700;
+    padding: .9rem 2rem;
+    border-radius: 10px;
+    border: none;
+    font-size: .95rem;
+    cursor: pointer;
+    transition: opacity .2s, transform .2s;
+    align-self: flex-start;
+    letter-spacing: .02em;
+  }
+  .btn-send:hover { opacity: .9; transform: translateY(-2px); }
+  .btn-send:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 3.5rem 4rem 2rem;
+  }
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 2.5rem; padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-logo {
+    font-family: var(--heading);
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: .8rem;
+  }
+  .footer-about { color: var(--muted); font-size: .85rem; line-height: 1.75; max-width: 320px; margin-bottom: 1.2rem; }
+  .footer-social { display: flex; gap: .7rem; }
+  .footer-social a {
+    width: 38px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); text-decoration: none; font-size: 1rem;
+    transition: all .2s;
+  }
+  .footer-social a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .footer-col-title { font-family: var(--heading); font-weight: 700; font-size: .95rem; margin-bottom: 1.1rem; color: var(--text); }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+  .footer-col a { color: var(--muted); text-decoration: none; font-size: .87rem; transition: color .2s; }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 1.6rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: .82rem; color: var(--muted); }
+  .back-top {
+    font-size: .82rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s;
+    display: inline-flex; align-items: center; gap: .4rem;
+  }
+  .back-top:hover { color: var(--accent); }
+
+  /* ─── MOBILE OPTIMIZATION ─── */
+  @media (max-width: 1024px) {
+    .services-grid, .projects-grid, .testi-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links {
+      position: fixed; top: 64px; left: 0; right: 0;
+      flex-direction: column; gap: 0;
+      background: rgba(10,10,15,.98);
+      border-bottom: 1px solid var(--border);
+      max-height: 0; overflow: hidden;
+      transition: max-height .3s ease;
+    }
+    .nav-links.active { max-height: 320px; }
+    .nav-links li { width: 100%; }
+    .nav-links a { display: block; padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); }
+    .nav-toggle { display: flex; }
+    .nav-cta { display: none; }
+    #home, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-img-wrap { margin: 0 auto 3rem; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .services-grid, .projects-grid, .testi-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 480px) {
+    .hero-content { text-align: center; }
+    .hero-btns, .hero-stats, .social-icons { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader"><div class="loader-ring"></div></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">Novapixel<span> Studio</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#contact" class="nav-cta">Hire Me</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge"><span></span> Available for Projects</div>
+      <h1 class="hero-title">
+        Hello, I'm<br>
+        <span>Saim Safdar</span>
+      </h1>
+      <p class="hero-sub">
+        Shopify Developer & Front-End Specialist. I build and customize Shopify stores with clean Liquid code, seamless app integrations, and pixel-perfect themes.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+        <a href="Saim-Safdar-CV.pdf" class="btn-outline" download>⬇ Download CV</a>
+      </div>
+      <div class="social-icons">
+        <a href="https://github.com/" target="_blank" rel="noopener" title="GitHub">🐙</a>
+        <a href="https://linkedin.com/in/" target="_blank" rel="noopener" title="LinkedIn">in</a>
+        <a href="mailto:saimsafdar014@gmail.com" title="Email">✉</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Projects Done</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Years Exp.</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <div class="hero-img-box">
+        <img src="saim-safdar-photo.jpeg" alt="Saim Safdar" class="hero-photo" />
+      </div>
+      <div class="hero-tag">⚡ Shopify Developer</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner">
+    <p class="section-label reveal">About Me</p>
+    <h2 class="section-title reveal">Shopify Developer &<br>Front-End Specialist</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Hi! I'm <strong style="color:var(--text)">Saim Safdar</strong>, a passionate Shopify developer and front-end enthusiast with 2+ years of experience. I specialize in crafting high-quality Shopify stores with clean, maintainable code and great user experiences.</p>
+        <p>My expertise covers the full Shopify customization stack — from Liquid templating and custom sections to app integration, bug fixing, and theme settings. I understand how themes work inside-out and I take pride in writing code that is easy to maintain and extend.</p>
+        <p>Whether you need a quick bug fix or a fully custom Shopify section, I deliver clean results with attention to detail.</p>
+        <div class="tag-cloud">
+          <span class="tag">Shopify Liquid</span>
+          <span class="tag">Custom Sections</span>
+          <span class="tag">Theme Settings</span>
+          <span class="tag">Bug Fixing</span>
+          <span class="tag">App Integration</span>
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Theme Customization</span>
+        </div>
+      </div>
+      <div class="skills-bars reveal">
+        <div class="skill-row">
+          <div class="skill-meta"><span>Shopify / Liquid</span><span>90%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span>HTML / CSS</span><span>88%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span>JavaScript (Basic)</span><span>65%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span>Theme Customization</span><span>92%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span>App Integration</span><span>82%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span>Bug Fixing</span><span>87%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:87%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="inner">
+    <p class="section-label reveal">Portfolio</p>
+    <h2 class="section-title reveal">Featured Projects</h2>
+    <p class="section-desc reveal">A selection of Shopify stores I've built, customized, and improved. (Replace these with your real project names & links.)</p>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-thumb t1">
+          <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="400" height="24" class="mock-chrome"/>
+            <circle cx="16" cy="12" r="4" class="mock-dot"/><circle cx="30" cy="12" r="4" class="mock-dot"/><circle cx="44" cy="12" r="4" class="mock-dot"/>
+            <rect x="70" y="7" width="200" height="10" rx="5" class="mock-chrome"/>
+            <rect x="20" y="40" width="150" height="60" rx="6" class="mock-block"/>
+            <circle cx="95" cy="55" r="4" class="mock-icon"/>
+            <path d="M95 59 L75 78 L115 78 Z" class="mock-icon" opacity=".9"/>
+            <rect x="20" y="108" width="110" height="8" rx="4" class="mock-line"/>
+            <rect x="20" y="122" width="80" height="6" rx="3" class="mock-line-soft"/>
+            <rect x="20" y="138" width="50" height="14" rx="7" class="mock-line"/>
+            <rect x="190" y="40" width="60" height="60" rx="6" class="mock-block"/>
+            <rect x="258" y="40" width="60" height="60" rx="6" class="mock-block"/>
+            <rect x="326" y="40" width="54" height="60" rx="6" class="mock-block"/>
+            <rect x="190" y="108" width="60" height="8" rx="4" class="mock-line-soft"/>
+            <rect x="258" y="108" width="60" height="8" rx="4" class="mock-line-soft"/>
+            <rect x="326" y="108" width="54" height="8" rx="4" class="mock-line-soft"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Fashion Boutique Store</div>
+          <p class="project-desc">Full theme customization and product page redesign for a modern fashion brand, improving mobile conversion rate.</p>
+          <div class="project-tags"><span>Liquid</span><span>Theme Design</span></div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb t2">
+          <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="400" height="24" class="mock-chrome"/>
+            <circle cx="16" cy="12" r="4" class="mock-dot"/><circle cx="30" cy="12" r="4" class="mock-dot"/><circle cx="44" cy="12" r="4" class="mock-dot"/>
+            <rect x="70" y="7" width="200" height="10" rx="5" class="mock-chrome"/>
+            <rect x="20" y="40" width="150" height="60" rx="6" class="mock-block"/>
+            <path d="M70 68 L95 50 L120 68 L112 68 L112 90 L78 90 L78 68 Z" class="mock-icon"/>
+            <rect x="20" y="108" width="110" height="8" rx="4" class="mock-line"/>
+            <rect x="20" y="122" width="80" height="6" rx="3" class="mock-line-soft"/>
+            <rect x="20" y="138" width="50" height="14" rx="7" class="mock-line"/>
+            <rect x="190" y="40" width="60" height="60" rx="6" class="mock-block"/>
+            <rect x="258" y="40" width="60" height="60" rx="6" class="mock-block"/>
+            <rect x="326" y="40" width="54" height="60" rx="6" class="mock-block"/>
+            <rect x="190" y="108" width="60" height="8" rx="4" class="mock-line-soft"/>
+            <rect x="258" y="108" width="60" height="8" rx="4" class="mock-line-soft"/>
+            <rect x="326" y="108" width="54" height="8" rx="4" class="mock-line-soft"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Home Decor Shopify Store</div>
+          <p class="project-desc">Built custom Liquid sections and advanced collection filtering for a home decor & furniture brand.</p>
+          <div class="project-tags"><span>Custom Sections</span><span>Filtering</span></div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb t3">
+          <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="400" height="24" class="mock-chrome"/>
+            <circle cx="16" cy="12" r="4" class="mock-dot"/><circle cx="30" cy="12" r="4" class="mock-dot"/><circle cx="44" cy="12" r="4" class="mock-dot"/>
+            <rect x="70" y="7" width="200" height="10" rx="5" class="mock-chrome"/>
+            <rect x="20" y="40" width="150" height="60" rx="6" class="mock-block"/>
+            <path d="M100 48 L82 76 L96 76 L90 92 L114 64 L98 64 Z" class="mock-icon"/>
+            <rect x="20" y="108" width="110" height="8" rx="4" class="mock-line"/>
+            <rect x="20" y="122" width="80" height="6" rx="3" class="mock-line-soft"/>
+            <rect x="20" y="138" width="50" height="14" rx="7" class="mock-line"/>
+            <rect x="190" y="40" width="60" height="60" rx="6" class="mock-block"/>
+            <rect x="258" y="40" width="60" height="60" rx="6" class="mock-block"/>
+            <rect x="326" y="40" width="54" height="60" rx="6" class="mock-block"/>
+            <rect x="190" y="108" width="60" height="8" rx="4" class="mock-line-soft"/>
+            <rect x="258" y="108" width="60" height="8" rx="4" class="mock-line-soft"/>
+            <rect x="326" y="108" width="54" height="8" rx="4" class="mock-line-soft"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Electronics Store Revamp</div>
+          <p class="project-desc">Integrated review & upsell apps, then optimized theme speed and Core Web Vitals for better performance.</p>
+          <div class="project-tags"><span>App Integration</span><span>Speed</span></div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb t4">
+          <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="400" height="24" class="mock-chrome"/>
+            <circle cx="16" cy="12" r="4" class="mock-dot"/><circle cx="30" cy="12" r="4" class="mock-dot"/><circle cx="44" cy="12" r="4" class="mock-dot"/>
+            <rect x="70" y="7" width="200" height="10" rx="5" class="mock-chrome"/>
+            <rect x="20" y="40" width="150" height="60" rx="6" class="mock-block"/>
+            <rect x="70" y="66" width="10" height="18" rx="2" class="mock-icon"/>
+            <rect x="110" y="66" width="10" height="18" rx="2" class="mock-icon"/>
+            <rect x="80" y="72" width="30" height="6" rx="3" class="mock-icon"/>
+            <rect x="20" y="108" width="110" height="8" rx="4" class="mock-line"/>
+            <rect x="20" y="122" width="80" height="6" rx="3" class="mock-line-soft"/>
+            <rect x="20" y="138" width="50" height="14" rx="7" class="mock-line"/>
+            <rect x="190" y="40" width="60" height="60" rx="6" class="mock-block"/>
+            <rect x="258" y="40" width="60" height="60" rx="6" class="mock-block"/>
+            <rect x="326" y="40" width="54" height="60" rx="6" class="mock-block"/>
+            <rect x="190" y="108" width="60" height="8" rx="4" class="mock-line-soft"/>
+            <rect x="258" y="108" width="60" height="8" rx="4" class="mock-line-soft"/>
+            <rect x="326" y="108" width="54" height="8" rx="4" class="mock-line-soft"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Fitness Supplements Shop</div>
+          <p class="project-desc">Custom subscription section built from scratch with schema settings, plus multiple bug fixes across the theme.</p>
+          <div class="project-tags"><span>Custom Build</span><span>Bug Fixing</span></div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb t5">
+          <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="400" height="24" class="mock-chrome"/>
+            <circle cx="16" cy="12" r="4" class="mock-dot"/><circle cx="30" cy="12" r="4" class="mock-dot"/><circle cx="44" cy="12" r="4" class="mock-dot"/>
+            <rect x="70" y="7" width="200" height="10" rx="5" class="mock-chrome"/>
+            <rect x="20" y="40" width="150" height="60" rx="6" class="mock-block"/>
+            <polygon points="95,48 115,64 95,92 75,64" class="mock-icon"/>
+            <rect x="20" y="108" width="110" height="8" rx="4" class="mock-line"/>
+            <rect x="20" y="122" width="80" height="6" rx="3" class="mock-line-soft"/>
+            <rect x="20" y="138" width="50" height="14" rx="7" class="mock-line"/>
+            <rect x="190" y="40" width="60" height="60" rx="6" class="mock-block"/>
+            <rect x="258" y="40" width="60" height="60" rx="6" class="mock-block"/>
+            <rect x="326" y="40" width="54" height="60" rx="6" class="mock-block"/>
+            <rect x="190" y="108" width="60" height="8" rx="4" class="mock-line-soft"/>
+            <rect x="258" y="108" width="60" height="8" rx="4" class="mock-line-soft"/>
+            <rect x="326" y="108" width="54" height="8" rx="4" class="mock-line-soft"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Handmade Jewelry Store</div>
+          <p class="project-desc">Configured theme settings, metafields, and dynamic product data rendering for a handmade jewelry brand.</p>
+          <div class="project-tags"><span>Metafields</span><span>Theme Settings</span></div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb t6">
+          <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="400" height="24" class="mock-chrome"/>
+            <circle cx="16" cy="12" r="4" class="mock-dot"/><circle cx="30" cy="12" r="4" class="mock-dot"/><circle cx="44" cy="12" r="4" class="mock-dot"/>
+            <rect x="70" y="7" width="200" height="10" rx="5" class="mock-chrome"/>
+            <rect x="20" y="40" width="150" height="60" rx="6" class="mock-block"/>
+            <path d="M72 55 h10 l8 34 h34 l8-24 h-42" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="90" cy="96" r="4" class="mock-icon"/>
+            <circle cx="112" cy="96" r="4" class="mock-icon"/>
+            <rect x="20" y="108" width="110" height="8" rx="4" class="mock-line"/>
+            <rect x="20" y="122" width="80" height="6" rx="3" class="mock-line-soft"/>
+            <rect x="20" y="138" width="50" height="14" rx="7" class="mock-line"/>
+            <rect x="190" y="40" width="60" height="60" rx="6" class="mock-block"/>
+            <rect x="258" y="40" width="60" height="60" rx="6" class="mock-block"/>
+            <rect x="326" y="40" width="54" height="60" rx="6" class="mock-block"/>
+            <rect x="190" y="108" width="60" height="8" rx="4" class="mock-line-soft"/>
+            <rect x="258" y="108" width="60" height="8" rx="4" class="mock-line-soft"/>
+            <rect x="326" y="108" width="54" height="8" rx="4" class="mock-line-soft"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Multi-Vendor Marketplace</div>
+          <p class="project-desc">Built custom Liquid for-loops and conditionals to power dynamic, scalable multi-vendor storefront sections.</p>
+          <div class="project-tags"><span>Liquid Loops</span><span>Scalable Design</span></div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="inner">
+    <p class="section-label reveal">What I Do</p>
+    <h2 class="section-title reveal">Services I Offer</h2>
+    <p class="section-desc reveal">Shopify solutions built with clean code, attention to detail, and a focus on your business goals.</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="svc-icon">🎨</div>
+        <div class="svc-title">Theme Customization</div>
+        <p class="svc-desc">Transform any Shopify theme to match your brand. Custom layouts, tweaked styles, and pixel-perfect design changes that make your store stand out.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-icon">🔧</div>
+        <div class="svc-title">Bug Fixing</div>
+        <p class="svc-desc">Identify and fix layout issues, broken sections, JavaScript errors, and any other problems that are holding your store back.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-icon">➕</div>
+        <div class="svc-title">Custom Add Sections</div>
+        <p class="svc-desc">Build new, fully customizable sections from scratch using Liquid. Configurable via theme editor with schema settings — no coding required to use.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-icon">🔌</div>
+        <div class="svc-title">App Integration</div>
+        <p class="svc-desc">Seamlessly integrate third-party apps into your theme — reviews, upsells, loyalty programs, and more — without breaking your design.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-icon">⚙️</div>
+        <div class="svc-title">Theme Settings & Loops</div>
+        <p class="svc-desc">Set up and manage complex theme settings, Liquid for loops, conditionals, and dynamic data rendering for flexible, scalable storefronts.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-icon">💻</div>
+        <div class="svc-title">HTML / CSS / JS Work</div>
+        <p class="svc-desc">Front-end support for Shopify and beyond — clean semantic HTML, responsive CSS, and basic JavaScript enhancements for better UX.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="inner">
+    <p class="section-label reveal">My Expertise</p>
+    <h2 class="section-title reveal">Technologies & Skills</h2>
+    <p class="section-desc reveal">Here's what I work with day-to-day to build and customize Shopify stores.</p>
+    <div class="skills-pills">
+      <div class="skill-pill"><span class="dot"></span> Shopify Liquid</div>
+      <div class="skill-pill"><span class="dot"></span> Custom Sections (Schema)</div>
+      <div class="skill-pill purple"><span class="dot"></span> Theme Customization</div>
+      <div class="skill-pill purple"><span class="dot"></span> App Integration</div>
+      <div class="skill-pill"><span class="dot"></span> Bug Fixing & QA</div>
+      <div class="skill-pill amber"><span class="dot"></span> HTML5 & CSS3</div>
+      <div class="skill-pill amber"><span class="dot"></span> JavaScript (Basic)</div>
+      <div class="skill-pill"><span class="dot"></span> Theme Settings</div>
+      <div class="skill-pill purple"><span class="dot"></span> Liquid For Loops</div>
+      <div class="skill-pill"><span class="dot"></span> Responsive Design</div>
+      <div class="skill-pill amber"><span class="dot"></span> Shopify Theme Editor</div>
+      <div class="skill-pill"><span class="dot"></span> Metafields</div>
+      <div class="skill-pill purple"><span class="dot"></span> Snippets & Sections</div>
+      <div class="skill-pill amber"><span class="dot"></span> Git / Version Control</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="inner">
+    <p class="section-label reveal">Client Feedback</p>
+    <h2 class="section-title reveal">What Clients Say</h2>
+    <p class="section-desc reveal">Sample testimonials — replace with real client feedback once available.</p>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Saim customized our theme exactly how we wanted. Fast communication and clean code — highly recommended!"</p>
+        <div class="testi-person">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Ayesha K.</div>
+            <div class="testi-role">Store Owner, Fashion Brand</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Fixed multiple bugs on our store within a day. Very professional and easy to work with."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">M</div>
+          <div>
+            <div class="testi-name">Mike R.</div>
+            <div class="testi-role">E-commerce Manager</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Built a custom section from scratch for our subscription plans. Exactly what we needed."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Sarah L.</div>
+            <div class="testi-role">Founder, Wellness Brand</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="inner" style="max-width:700px">
+    <p class="section-label reveal">My Story</p>
+    <h2 class="section-title reveal">My Journey</h2>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-year">📚 2023 — The Beginning</div>
+        <div class="tl-title">Learning the Fundamentals</div>
+        <p class="tl-desc">Started my web development journey by mastering HTML, CSS, and basic JavaScript. Discovered Shopify and began diving deep into Liquid templating and theme structure.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-year">🚀 2025 — Going Deeper</div>
+        <div class="tl-title">Shopify Specialization</div>
+        <p class="tl-desc">Started working on real Shopify projects — customizing themes, building custom sections, fixing bugs, integrating apps, and mastering theme settings with Liquid loops and conditionals.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-year">⚡ 2026 — Present</div>
+        <div class="tl-title">Building & Growing</div>
+        <p class="tl-desc">Delivering quality Shopify work for clients — from quick bug fixes to full theme customizations. Open to new projects and always leveling up my skills!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner">
+    <p class="section-label reveal">Get In Touch</p>
+    <h2 class="section-title reveal">Let's Work Together</h2>
+    <p class="section-desc reveal">Have a Shopify project in mind? Let's talk about it.</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p>Whether you need theme customization, a custom section, bug fixing, or app integration — I'm ready to help. Reach out and let's build something great.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-detail">
+            <strong>Email</strong>
+            saimsafdar014@gmail.com
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail">
+            <strong>Location</strong>
+            Pakistan
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div class="contact-detail">
+            <strong>Available On</strong>
+            Upwork · Fiverr · LinkedIn
+          </div>
+        </div>
+        <div class="social-icons" style="margin-top:1.5rem;">
+          <a href="https://github.com/" target="_blank" rel="noopener" title="GitHub">🐙</a>
+          <a href="https://linkedin.com/in/" target="_blank" rel="noopener" title="LinkedIn">in</a>
+          <a href="mailto:saimsafdar014@gmail.com" title="Email">✉</a>
+        </div>
+      </div>
+      <form class="contact-form reveal" id="contactForm" onsubmit="handleSubmit(event)" novalidate>
+        <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off">
+        <div class="form-row">
+          <div class="form-group" id="nameGroup">
+            <label>Name</label>
+            <input type="text" id="nameInput" placeholder="Your name" required />
+            <span class="form-error">Please enter your name.</span>
+          </div>
+          <div class="form-group" id="emailGroup">
+            <label>Email</label>
+            <input type="email" id="emailInput" placeholder="your@email.com" required />
+            <span class="form-error">Please enter a valid email.</span>
+          </div>
+        </div>
+        <div class="form-group" id="subjectGroup">
+          <label>Subject</label>
+          <input type="text" id="subjectInput" placeholder="Project subject" required />
+          <span class="form-error">Please enter a subject.</span>
+        </div>
+        <div class="form-group" id="messageGroup">
+          <label>Message</label>
+          <textarea id="messageInput" placeholder="Tell me about your project..." required></textarea>
+          <span class="form-error">Please write a short message.</span>
+        </div>
+        <button class="btn-send" type="submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Saim Safdar</div>
+      <p class="footer-about">Shopify Developer & Front-End Specialist building clean, high-performing Shopify stores for brands worldwide.</p>
+      <div class="footer-social">
+        <a href="https://github.com/" target="_blank" rel="noopener" title="GitHub">🐙</a>
+        <a href="https://linkedin.com/in/" target="_blank" rel="noopener" title="LinkedIn">in</a>
+        <a href="mailto:saimsafdar014@gmail.com" title="Email">✉</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Navigate</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#services">Services</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">More</div>
+      <ul>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <ul>
+        <li><a href="mailto:saimsafdar014@gmail.com">saimsafdar014@gmail.com</a></li>
+        <li><a href="Saim-Safdar-CV.pdf" download>Download CV</a></li>
+        <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub Profile</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Saim Safdar. All rights reserved.</p>
+    <a href="#home" class="back-top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('load', () => {
+    document.getElementById('preloader').classList.add('hide');
+  });
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navToggle.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  function validateField(input, group) {
+    const valid = input.type === 'email'
+      ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())
+      : input.value.trim().length > 0;
+    group.classList.toggle('invalid', !valid);
+    return valid;
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('.btn-send');
+
+    const nameInput = document.getElementById('nameInput');
+    const emailInput = document.getElementById('emailInput');
+    const subjectInput = document.getElementById('subjectInput');
+    const messageInput = document.getElementById('messageInput');
+
+    const validations = [
+      validateField(nameInput, document.getElementById('nameGroup')),
+      validateField(emailInput, document.getElementById('emailGroup')),
+      validateField(subjectInput, document.getElementById('subjectGroup')),
+      validateField(messageInput, document.getElementById('messageGroup')),
+    ];
+
+    if (validations.includes(false)) return;
+
+    if (form.querySelector('.honeypot').value) return;
+
+    const FORMSPREE_URL = 'https://formspree.io/f/YOUR_FORM_ID';
+
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    const data = {
+      name: nameInput.value,
+      email: emailInput.value,
+      subject: subjectInput.value,
+      message: messageInput.value,
+    };
+
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        btn.textContent = '✅ Message Sent!';
+        btn.style.background = 'var(--accent)';
+        btn.style.color = '#000';
+        form.reset();
+      } else {
+        throw new Error();
+      }
+    } catch {
+      btn.textContent = '❌ Failed. Try again.';
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
